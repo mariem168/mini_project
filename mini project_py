@@ -1,0 +1,28 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("test_conducted.csv")
+print("Dataset preview:")
+print(df.head())
+print("\nDataset info:")
+print(df.info())
+
+
+df.columns = df.columns.str.strip()
+print("Missing values per column:")
+print(df.isnull().sum())
+df = df.dropna(subset=["Country", "Tested"])
+df["Tested"] = pd.to_numeric(df["Tested"], errors="coerce")
+print("\nCleaned Data Preview:")
+print(df.head())
+
+
+top_countries = df.sort_values("Tested", ascending=False).head(10)
+plt.figure(figsize=(10, 6))
+sns.barplot(x="Tested", y="Country", data=top_countries, palette="viridis")
+plt.title("Top 10 Countries by COVID-19 Tests Conducted", fontsize=16)
+plt.xlabel("Number of Tests")
+plt.ylabel("Country")
+plt.tight_layout()
+plt.show()
